@@ -1,119 +1,121 @@
-# Credit Risk Prediction System
+# 💳 Credit Risk Prediction
 
-An AI-powered Credit Risk Prediction System that uses Machine Learning to estimate the probability of loan default based on applicant information.
+### AI-Powered Loan Default Risk Assessment System
 
-## Project Overview
+An end-to-end Machine Learning project that predicts the probability of loan default using applicant financial and personal information.
 
-The Credit Risk Prediction System analyzes financial and personal information of loan applicants and predicts whether an applicant has a higher or lower risk of defaulting on a loan.
+The application uses a trained Machine Learning model with a FastAPI backend and an interactive web interface to classify loan applicants into **Low Risk** and **High Risk** categories.
 
-The project uses an optimized XGBoost classification model with probability calibration and a validation-based classification threshold.
+## 🚀 Live Demo
 
-## Features
+**Live Website:** https://credit-risk-prediction-2bdj.onrender.com
 
-- AI-based loan default risk prediction.
-- XGBoost machine learning algorithm.
-- Hyperparameter tuning using RandomizedSearchCV.
-- Probability calibration using Sigmoid Calibration.
-- Optimized classification threshold.
-- Interactive web interface.
-- Real-time prediction results.
-- Prediction history using browser LocalStorage.
-- Dashboard displaying prediction statistics.
+## ✨ Features
 
-## Technologies Used
+- Predict loan default probability.
+- Classify applicants into Low Risk and High Risk.
+- Machine Learning model using XGBoost.
+- Data preprocessing using Scikit-learn.
+- FastAPI-based REST API.
+- Interactive and responsive web interface.
+- Prediction history stored in browser LocalStorage.
+- Configurable classification threshold.
+- Deployed using Render.
 
-**Programming Language**
-- Python
+## 🛠️ Technologies Used
 
-**Machine Learning**
-- Scikit-learn
-- XGBoost
-- Pandas
-- NumPy
-- Joblib
+| Technology | Purpose |
+|---|---|
+| Python | Programming Language |
+| Pandas | Data Processing |
+| NumPy | Numerical Computing |
+| Scikit-learn | Preprocessing and Model Selection |
+| XGBoost | Machine Learning Model |
+| FastAPI | Backend API |
+| HTML | Web Structure |
+| CSS | Web Styling |
+| JavaScript | Frontend Functionality |
+| Joblib | Model Serialization |
+| Render | Deployment |
+| Git & GitHub | Version Control |
 
-**Backend**
-- FastAPI
-- Uvicorn
+## 📊 Input Features
 
-**Frontend**
-- HTML
-- CSS
-- JavaScript
+The model uses the following 11 features:
 
-**Development Tools**
-- Google Colab
-- Visual Studio Code
-- Jupyter Notebook
-- Git & GitHub
+1. Person Age
+2. Annual Income
+3. Home Ownership
+4. Employment Length
+5. Loan Intent
+6. Loan Grade
+7. Loan Amount
+8. Loan Interest Rate
+9. Loan Percent Income
+10. Previous Default History
+11. Credit History Length
 
-## Machine Learning Workflow
-
-1. Data Loading
-2. Data Cleaning and Preprocessing
-3. Handling Missing Values
-4. Encoding Categorical Features
-5. Train, Validation and Test Split
-6. XGBoost Model Training
-7. Hyperparameter Optimization using RandomizedSearchCV
-8. Probability Calibration
-9. Classification Threshold Optimization
-10. Model Evaluation
-11. Model Deployment using FastAPI
-
-## Model Performance
-
-Final evaluation on the held-out test dataset:
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 93.39% |
-| Precision | 92.30% |
-| Recall | 75.70% |
-| F1 Score | 83.18% |
-| ROC AUC | 95.19% |
-| Average Precision | 90.80% |
-
-**Optimized Classification Threshold:** 0.507185
-
-### Confusion Matrix
-
-| | Predicted No Default | Predicted Default |
-|---|---:|---:|
-| Actual No Default | 4857 | 86 |
-| Actual Default | 331 | 1031 |
-
-## Project Structure
+## ⚙️ Project Architecture
 
 ```text
-credit_risk/
-│
-├── main.py
-├── credit_risk_model.pkl
-├── best_threshold.pkl
+User Input
+    |
+    v
+Frontend (HTML, CSS, JavaScript)
+    |
+    v
+FastAPI Backend
+    |
+    v
+Data Preprocessing
+    |
+    v
+Trained XGBoost Model
+    |
+    v
+Default Probability
+    |
+    v
+Classification Threshold
+    |
+    v
+Low Risk / High Risk
+    |
+    v
+Display Prediction Result
+```
+
+## 📁 Project Structure
+
+```text
+Credit-Risk-Prediction/
 │
 ├── static/
 │   ├── index.html
 │   ├── style.css
-│   └── script.js
+│   ├── script.js
+│   └── .gitkeep
 │
 ├── cradit_risk.ipynb
+├── main.py
 ├── requirements.txt
+├── credit_risk_model.pkl
+├── best_threshold.pkl
 └── README.md
 ```
 
-## Installation and Setup
+## 💻 Run Locally
 
-### 1. Clone the Repository
+### 1. Clone Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/DevAbhay15/Credit-Risk-Prediction.git
 ```
 
-### 2. Navigate to Project Folder
+### 2. Open Project Directory
 
 ```bash
-cd credit_risk
+cd Credit-Risk-Prediction
 ```
 
 ### 3. Create Virtual Environment
@@ -136,10 +138,10 @@ Windows:
 pip install -r requirements.txt
 ```
 
-### 6. Run FastAPI Server
+### 6. Start FastAPI Server
 
 ```bash
-python -m uvicorn main:app --reload
+uvicorn main:app --reload
 ```
 
 ### 7. Open Application
@@ -150,33 +152,56 @@ Visit:
 http://127.0.0.1:8000
 ```
 
-## Prediction Output
+API Documentation:
 
-The application provides:
+```text
+http://127.0.0.1:8000/docs
+```
 
-- Risk Classification: Low Risk / High Risk
+## 🔍 Prediction Output
+
+The application returns:
+
 - Default Probability
+- Default Prediction (0 or 1)
 - Classification Threshold
-- Prediction History
+- Final Risk Category
 
-## Future Improvements
+Example:
 
-- Improve recall to identify more potential loan defaults.
-- Add model explainability using SHAP.
-- Develop a more advanced dashboard.
-- Deploy the application on a cloud platform.
-- Add secure user authentication and database integration.
+```json
+{
+  "default_probability": 0.0145,
+  "default_prediction": 0,
+  "threshold": 0.5071850943876535,
+  "Result": "Low Risk"
+}
+```
 
-## Disclaimer
+*Example output for demonstration.*
 
-This project is developed for educational and academic purposes. Predictions are based on historical dataset patterns and should not be considered actual financial advice or used as the sole basis for real loan approval decisions.
+## 📌 Future Improvements
 
-## Author
+- Improve model performance and calibration.
+- Add more model evaluation visualizations.
+- Implement user authentication.
+- Add downloadable prediction reports.
+- Improve dashboard analytics.
+
+## ⚠️ Disclaimer
+
+This project is developed for educational and demonstration purposes only. Predictions are not actual financial advice, loan approval decisions, or guarantees of borrower repayment.
+
+## 👨‍💻 Author
 
 **Abhay Tiwari**
 
 B.Tech – Artificial Intelligence and Machine Learning
 
-**GitHub:** [DevAbhay15](https://github.com/DevAbhay15)
+GitHub: [@DevAbhay15](https://github.com/DevAbhay15)
 
-**Project:** Credit Risk Prediction System
+Project Repository: [Credit-Risk-Prediction](https://github.com/DevAbhay15/Credit-Risk-Prediction)
+
+---
+
+⭐ If you find this project useful, consider giving it a star!
